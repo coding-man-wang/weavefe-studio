@@ -1,18 +1,33 @@
-name: WeaveFE Project CI
+name: WeaveFE Studio CI
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_pages:
+        description: '通过全量门禁后，明确授权发布至已配置的 GitHub Pages'
+        type: boolean
+        default: false
+
 permissions:
   contents: read
+
 concurrency:
-  group: weavefe-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: weavefe-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    name: WeaveFE verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     outputs:
       run_id: ${{ steps.execute.outputs.run_id }}
+      head_sha: ${{ steps.execute.outputs.head_sha }}
+      artifact_digest: ${{ steps.execute.outputs.artifact_digest }}
+      release_sha: ${{ steps.pages.outputs.release_sha }}
     env:
       BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD^' }}
       EVENT_NAME: ${{ github.event_name }}
@@ -21,12 +36,14 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - name: Verify committed tooling and lockfile integrity
+        run: node scripts/verify-tooling.mjs
+      - uses: pnpm/action-setup@v4
+      - name: Install immutable dependencies
+        run: pnpm install --frozen-lockfile
       - name: Plan verification
         id: plan
         shell: bash
@@ -35,7 +52,7 @@ jobs:
           args=(--base "$BASE_SHA")
           if [ "$EVENT_NAME" != "pull_request" ]; then args+=(--full); fi
           pnpm exec weavefe ci plan "${args[@]}" > .weavefe/ci/ci-plan.json
-          node -e "const p=require('./.weavefe/ci/ci-plan.json'); console.log('browser='+p.tasks.some(t=>t.kind==='browser'||t.kind==='quality'))" >> "$GITHUB_OUTPUT"
+          node -e "const p=require('./.weavefe/ci/ci-plan.json'); console.log('browser='+ (p.impact.strategy==='full'||p.tasks.some(t=>t.kind==='browser'||t.kind==='quality')))" >> "$GITHUB_OUTPUT"
       - name: Install Chromium for required browser checks
         if: steps.plan.outputs.browser == 'true'
         run: pnpm --dir apps/agent-console exec playwright install --with-deps chromium
@@ -49,52 +66,126 @@ jobs:
           pnpm exec weavefe ci run "${args[@]}" > .weavefe/ci/ci-result.json || status=$?
           if [ -s .weavefe/ci/ci-result.json ]; then
             cat .weavefe/ci/ci-result.json
-            node -e "const r=require('./.weavefe/ci/ci-result.json'); console.log('run_id='+r.runId)" >> "$GITHUB_OUTPUT"
+            node --input-type=module -e '
+              import fs from "node:fs";
+              const r=JSON.parse(fs.readFileSync(".weavefe/ci/ci-result.json","utf8"));
+              if(!/^[0-9a-f-]{36}$/.test(r.runId)||r.headSha!==process.env.GITHUB_SHA) throw Error("CI 身份不一致");
+              console.log("run_id="+r.runId);
+              console.log("head_sha="+r.headSha);
+              const base=".weavefe/ci/runs/"+r.runId;
+              const g=JSON.parse(fs.readFileSync(base+"/gate.json","utf8"));
+              const m=fs.existsSync(base+"/artifact-manifest.json")?JSON.parse(fs.readFileSync(base+"/artifact-manifest.json","utf8")):null;
+              console.log("complete="+(r.status==="passed"&&g.status==="passed"&&m?.complete===true));
+              console.log("artifact_digest="+(g.artifactDigest??""));
+            ' >> "$GITHUB_OUTPUT"
             printf '### WeaveFE verification\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
             cat .weavefe/ci/ci-result.json >> "$GITHUB_STEP_SUMMARY"
             printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
           fi
           exit "$status"
+      - name: Assemble verified Pages files without rebuilding
+        id: pages
+        if: steps.execute.outputs.complete == 'true'
+        env:
+          RUN_ID: ${{ steps.execute.outputs.run_id }}
+          HEAD_SHA: ${{ steps.execute.outputs.head_sha }}
+          ARTIFACT_DIGEST: ${{ steps.execute.outputs.artifact_digest }}
+        shell: bash
+        run: |
+          node scripts/prepare-pages.mjs --run-id "$RUN_ID" --expected-head "$HEAD_SHA" --expected-artifact-digest "$ARTIFACT_DIGEST"
+          release=".weavefe/pages/$RUN_ID/release.json"
+          echo "release_sha=$(sha256sum "$release" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          cp "$release" ".weavefe/ci/runs/$RUN_ID/pages-release.json"
+      - name: Browser smoke under repository subpath
+        if: steps.execute.outputs.complete == 'true'
+        env:
+          RUN_ID: ${{ steps.execute.outputs.run_id }}
+        shell: bash
+        run: |
+          node scripts/smoke-pages.mjs "$RUN_ID" | tee ".weavefe/ci/runs/$RUN_ID/pages-smoke.json"
+      - name: Reject publish request outside main
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.ref != 'refs/heads/main'
+        run: exit 1
+      - name: Ensure explicitly requested publication has a full verified release
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_pages
+        env:
+          COMPLETE: ${{ steps.execute.outputs.complete }}
+          RELEASE_SHA: ${{ steps.pages.outputs.release_sha }}
+        run: |
+          test "$COMPLETE" = true
+          test -n "$RELEASE_SHA"
       - name: Upload evidence and immutable build files
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: weavefe-ci-evidence
+          name: weavefe-ci-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: .weavefe/ci/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14
-  staging-demonstration:
-    if: github.event_name == 'workflow_dispatch'
+      - name: Upload Pages deployment artifact after explicit request
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.ref == 'refs/heads/main' && steps.execute.outputs.complete == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .weavefe/pages/${{ steps.execute.outputs.run_id }}
+
+  deploy:
+    name: Deploy verified Pages release
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.ref == 'refs/heads/main'
     needs: verify
-    runs-on: ubuntu-latest
-    environment: staging
-    env:
-      RUN_ID: ${{ needs.verify.outputs.run_id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: weavefe-pages-production
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - uses: actions/download-artifact@v4
-        with:
-          name: weavefe-ci-evidence
-          path: .weavefe/ci
-      - name: Verify and promote the same files (local demonstration)
+      - name: Publish uploaded artifact without rebuilding
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify deployed release identity and every published file
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_RUN: ${{ needs.verify.outputs.run_id }}
+          EXPECTED_HEAD: ${{ needs.verify.outputs.head_sha }}
+          EXPECTED_ARTIFACT: ${{ needs.verify.outputs.artifact_digest }}
+          EXPECTED_RELEASE: ${{ needs.verify.outputs.release_sha }}
         shell: bash
         run: |
-          pnpm exec weavefe ci gate --run-id "$RUN_ID"
-          pnpm exec weavefe ci promote --run-id "$RUN_ID" --environment test
-          pnpm exec weavefe ci promote --run-id "$RUN_ID" --environment staging
-      - uses: actions/upload-artifact@v4
-        with:
-          name: weavefe-staging-demonstration
-          path: .weavefe/ci/environments/
-          include-hidden-files: true
-          retention-days: 14
+          node --input-type=module <<'JS'
+          import {createHash} from 'node:crypto';
+          const sha = b=>createHash('sha256').update(b).digest('hex');
+          const base=new URL(process.env.PAGES_URL);
+          if(base.protocol!=='https:')throw Error('Pages URL 必须为 HTTPS');
+          if(!base.pathname.endsWith('/'))base.pathname+='/';
+          const get=async p=>{
+            const u=new URL(p,base);
+            if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))throw Error('非法发布路径');
+            u.searchParams.set('weavefe',process.env.EXPECTED_RUN);
+            const r=await fetch(u,{signal:AbortSignal.timeout(15000),cache:'no-store'});
+            if(!r.ok)throw Error(p+' HTTP '+r.status);
+            return Buffer.from(await r.arrayBuffer());
+          };
+          let release,last;
+          for(let i=0;i<12;i++){
+            try{
+              const raw=await get('release.json');
+              if(sha(raw)!==process.env.EXPECTED_RELEASE)throw Error('release.json 尚未更新或摘要不一致');
+              const r=JSON.parse(raw);
+              if(r.source!=='github-actions'||r.runId!==process.env.EXPECTED_RUN||r.headSha!==process.env.EXPECTED_HEAD||r.artifactDigest!==process.env.EXPECTED_ARTIFACT)throw Error('线上版本不一致');
+              for(const f of r.files){
+                const b=await get(f.path);
+                if(b.length!==f.size||sha(b)!==f.sha256)throw Error('线上制品摘要不一致：'+f.path);
+              }
+              release=r;break;
+            }catch(e){last=e;console.log('等待 Pages CDN 收敛：'+e.message);if(i<11)await new Promise(r=>setTimeout(r,5000));}
+          }
+          if(!release)throw last;
+          console.log('线上版本验证通过：'+release.headSha+'，共 '+release.files.length+' 个文件');
+          JS

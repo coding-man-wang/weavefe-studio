@@ -43,3 +43,11 @@ WeaveFE Vue 后台管理工程模板。示例使用本地模拟订单数据，�
 ## Quality Workbench
 
 安装浏览器：pnpm --dir apps/agent-console exec playwright install chromium；构建：pnpm --dir apps/admin build；测量：pnpm quality。打开命令输出的 report.html。默认报告 axe 可访问性观察，配置 maxA11yViolations 可启用硬门禁。
+
+## V0.8.1 · 远程工程交付
+
+保留 WeaveFE V0.7.0 CLI/SDK 安装包与既有验证规则。GitHub Actions 的 PR 为实际合并候选验证，主分支推送为完整验证。CI 会在安装前校验四个本地 tarball 已被 Git 跟踪、且与冻结锁文件 SHA-512 一致。暂不发布 npm。
+
+完整验证通过后，流水线从经过门禁校验的原始构建产物组装 Pages 目录，并使用真实 Chromium 测试仓库子路径。仅发布管理后台及组件工作台；业务数据是示例数据，Agent 控制台的本地中间件不部署到纯静态站点。
+
+真正发布必须先在 GitHub Settings → Pages 中选择 GitHub Actions，再由你在 Actions 手动运行 main 分支的 Studio CI 并勾选 publish_pages。默认不发布，PR 不具有 Pages 写权限。详见 docs/REMOTE_DELIVERY.md。
