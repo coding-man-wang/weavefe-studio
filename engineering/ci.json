@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "browserWorkspaces": [
+    "@weavefe-studio/agent-console"
+  ]
+}

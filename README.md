@@ -37,5 +37,5 @@
 - pnpm exec weavefe ci run --base HEAD^：执行实际验证，输出运行 ID 和 report.html。
 - pnpm exec weavefe ci gate --run-id <RUN_ID>：重新核验版本、任务、日志和制品。
 - 首次需全量验证时执行 pnpm --dir apps/agent-console exec playwright install chromium，Linux CI 使用 --with-deps；然后 pnpm exec weavefe ci run --full。未安装浏览器时，必要浏览器任务失败阻断。
-- 完整制品可以执行 pnpm exec weavefe ci promote --run-id <RUN_ID> --environment test，再提升 staging；只操作 .weavefe/ci/environments/，不会部署真实服务器。
+- 完整制品可以执行 pnpm exec weavefe ci promote --run-id <RUN_ID> --environment test，再提升 staging；只操作 .weavefe/ci/environments/。
 - .github/workflows/ci.yml 默认 PR 增量、push / 手动触发全量；staging 环境需要仓库管理员自行配置审批。报告和制品由 CI 上传。分支保护需自行配置。

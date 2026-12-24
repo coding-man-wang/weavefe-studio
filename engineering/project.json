@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "name": "weavefe-studio",
+  "sourceDir": "src",
+  "featureDir": "features",
+  "publicEntry": "index.ts"
+}
