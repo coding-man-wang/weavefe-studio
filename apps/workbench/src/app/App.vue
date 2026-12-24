@@ -70,7 +70,7 @@ const demoRows = computed(() => demoOrders.filter(o => (!demoStatus.value || o.s
 <template>
   <div class="studio">
     <aside class="rail">
-      <div class="brand"><span class="mark">W</span><div><strong>WeaveFE Studio</strong><small>Component Workbench</small></div></div>
+      <div class="brand"><span class="mark">W</span><div><strong>WeaveFE</strong><small>Component Workbench</small></div></div>
       <div class="side-section">
         <button class="side-link" :class="{current:panel==='preview'}" @click="panel='preview'">组件库 <span>{{ catalog.length }}</span></button>
         <button class="side-link" :class="{current:panel==='composition'}" @click="panel='composition'">组合示例</button>

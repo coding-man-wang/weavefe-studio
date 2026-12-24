@@ -31,14 +31,14 @@ async function importInspection(e:Event) {
 
 <template>
   <div class="shell">
-    <aside><div class="brand"><span class="mark">W</span><div><strong>WeaveFE Studio</strong><small>Agent SDK / 0.3</small></div></div>
+    <aside><div class="brand"><span class="mark">W</span><div><strong>WeaveFE</strong><small>Agent SDK / 0.3</small></div></div>
       <div class="nav-label">智能体工作区</div>
       <button :class="{active:tab==='run'}" @click="tab='run';localError=''">运行控制台</button>
       <button :class="{active:tab==='inspection'}" @click="tab='inspection';localError=''">FE-Agent 工件检查</button>
       <div class="side-info"><span>运行模式</span><strong>协议演示</strong><p>默认服务仅模拟预设流程，不调用模型或执行实际文件修改。</p></div>
     </aside>
     <main>
-      <header class="topbar"><span>WeaveFE Studio / {{tab==='run'?'运行控制台':'工件检查'}}</span><span class="local-tag">本地演示</span></header>
+      <header class="topbar"><span>WeaveFE / {{tab==='run'?'运行控制台':'工件检查'}}</span><span class="local-tag">本地演示</span></header>
       <div class="content">
         <div class="heading"><div><h1>{{tab==='run'?'Agent 运行控制台':'FE-Agent Harness 检查'}}</h1><p>{{tab==='run'?'从服务端事件重建运行状态、审查提案并观察任务恢复。':'导入真实 Harness inspect JSON，以只读方式查看检查点与运行事实。'}}</p></div></div>
         <div v-if="localError" class="error" role="alert">{{localError}}</div>

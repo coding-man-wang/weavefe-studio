@@ -1,5 +1,6 @@
 node_modules/
 dist/
 .weavefe/
+.weavefe-tooling/
 coverage/
 *.local

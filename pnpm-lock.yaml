@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@weavefe/cli':
-        specifier: file:./.weavefe-tooling/weavefe-cli-0.5.0.tgz
-        version: file:.weavefe-tooling/weavefe-cli-0.5.0.tgz
+        specifier: file:./.weavefe-tooling/weavefe-cli-0.7.0.tgz
+        version: file:.weavefe-tooling/weavefe-cli-0.7.0.tgz
       eslint:
         specifier: ^9.39.1
         version: 9.39.5(supports-color@7.2.0)
@@ -61,21 +61,21 @@ importers:
   apps/agent-console:
     dependencies:
       '@weavefe/agent-core':
-        specifier: file:../../.weavefe-tooling/weavefe-agent-core-0.5.0.tgz
-        version: file:.weavefe-tooling/weavefe-agent-core-0.5.0.tgz
+        specifier: file:../../.weavefe-tooling/weavefe-agent-core-0.7.0.tgz
+        version: file:.weavefe-tooling/weavefe-agent-core-0.7.0.tgz
       '@weavefe/agent-ui':
-        specifier: file:../../.weavefe-tooling/weavefe-agent-ui-0.5.0.tgz
-        version: file:.weavefe-tooling/weavefe-agent-ui-0.5.0.tgz(@weavefe/agent-core@file:.weavefe-tooling/weavefe-agent-core-0.5.0.tgz)(vue@3.5.48(typescript@5.9.3))
+        specifier: file:../../.weavefe-tooling/weavefe-agent-ui-0.7.0.tgz
+        version: file:.weavefe-tooling/weavefe-agent-ui-0.7.0.tgz(@weavefe/agent-core@file:.weavefe-tooling/weavefe-agent-core-0.7.0.tgz)(vue@3.5.48(typescript@5.9.3))
       '@weavefe/agent-vue':
-        specifier: file:../../.weavefe-tooling/weavefe-agent-vue-0.5.0.tgz
-        version: file:.weavefe-tooling/weavefe-agent-vue-0.5.0.tgz(@weavefe/agent-core@file:.weavefe-tooling/weavefe-agent-core-0.5.0.tgz)(vue@3.5.48(typescript@5.9.3))
+        specifier: file:../../.weavefe-tooling/weavefe-agent-vue-0.7.0.tgz
+        version: file:.weavefe-tooling/weavefe-agent-vue-0.7.0.tgz(@weavefe/agent-core@file:.weavefe-tooling/weavefe-agent-core-0.7.0.tgz)(vue@3.5.48(typescript@5.9.3))
       vue:
         specifier: ^3.5.24
         version: 3.5.48(typescript@5.9.3)
     devDependencies:
       '@playwright/test':
-        specifier: ^1.56.0
-        version: 1.66.1
+        specifier: 1.56.1
+        version: 1.56.1
       '@types/node':
         specifier: ^22.15.0
         version: 22.20.8
@@ -392,9 +392,9 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@playwright/test@1.66.1':
-    resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
-    engines: {node: '>=20'}
+  '@playwright/test@1.56.1':
+    resolution: {integrity: sha512-vSMYtL/zOcFpvJCW71Q/OEGQb7KYBPAdKh35WNSkaZA75JlAO8ED8UN6GUNTm3drWomcbcqRPFqQbLae8yBTdg==}
+    engines: {node: '>=18'}
     hasBin: true
 
   '@rolldown/pluginutils@1.1.2':
@@ -718,27 +718,27 @@ packages:
   '@vue/shared@3.5.48':
     resolution: {integrity: sha512-ikUHOOKXU+tw2kbPWqEh++rIOXac/ruO7RCEn+iQV0QrtwZUTdBrfmx+i54QyNXLMx5FKxtXcX8jJolwA1WVgw==}
 
-  '@weavefe/agent-core@file:.weavefe-tooling/weavefe-agent-core-0.5.0.tgz':
-    resolution: {integrity: sha512-TZ4Czz6xyNsF6tv0UHp3qqudxO8lha4uCa0YfKAVzTG+s5ATzuwfru+46CsedFdkVx5KP09qODItbxOUjPQIxw==, tarball: file:.weavefe-tooling/weavefe-agent-core-0.5.0.tgz}
-    version: 0.5.0
+  '@weavefe/agent-core@file:.weavefe-tooling/weavefe-agent-core-0.7.0.tgz':
+    resolution: {integrity: sha512-77fs+wJWf/PmH8x2wNMrNLtQSa1bKZstmHOCLB06iX4gNgRwImq6bOBdahSdvEMr5cC2H2GKOReiIZ6Pxm/peg==, tarball: file:.weavefe-tooling/weavefe-agent-core-0.7.0.tgz}
+    version: 0.7.0
 
-  '@weavefe/agent-ui@file:.weavefe-tooling/weavefe-agent-ui-0.5.0.tgz':
-    resolution: {integrity: sha512-QvBKCDkPdcWI267l9cC7BDnAck2hz9ORSjIe9yZHRKAC8VrMd6qHsE8A3LTCKHgVIBus0ICs005WmzIQrSCEIg==, tarball: file:.weavefe-tooling/weavefe-agent-ui-0.5.0.tgz}
-    version: 0.5.0
+  '@weavefe/agent-ui@file:.weavefe-tooling/weavefe-agent-ui-0.7.0.tgz':
+    resolution: {integrity: sha512-GlS3vdQ67NSVQyeOeoMunWkpgeut8qA+1OMRES0OpX5BzUNyH0cOzhLPrijSOc9fMbQxwmr/OmovrGYVrZS+dw==, tarball: file:.weavefe-tooling/weavefe-agent-ui-0.7.0.tgz}
+    version: 0.7.0
     peerDependencies:
-      '@weavefe/agent-core': ^0.5.0
+      '@weavefe/agent-core': ^0.7.0
       vue: ^3.5.24
 
-  '@weavefe/agent-vue@file:.weavefe-tooling/weavefe-agent-vue-0.5.0.tgz':
-    resolution: {integrity: sha512-yz8sm5cuCH4+CXDH8X7B1jVHgwag8bgKA/i5XYKvGuIedoAtxV4P5nvaUXf071H4OMJBupT1qAOpMvUaRq8hMg==, tarball: file:.weavefe-tooling/weavefe-agent-vue-0.5.0.tgz}
-    version: 0.5.0
+  '@weavefe/agent-vue@file:.weavefe-tooling/weavefe-agent-vue-0.7.0.tgz':
+    resolution: {integrity: sha512-FvYzOxjDVRia9FxBTEvqLzeRqUv8cA9/tDYb1+YIFlRrPnC4XNxb4CbgO3jvS42KB9lNnzj0vDV6ph0U6fMHxQ==, tarball: file:.weavefe-tooling/weavefe-agent-vue-0.7.0.tgz}
+    version: 0.7.0
     peerDependencies:
-      '@weavefe/agent-core': ^0.5.0
+      '@weavefe/agent-core': ^0.7.0
       vue: ^3.5.24
 
-  '@weavefe/cli@file:.weavefe-tooling/weavefe-cli-0.5.0.tgz':
-    resolution: {integrity: sha512-WJns4fyyfL6K2TjDX34k7mnI58l76G2Fh/yRY4bsLHCs72MNAGMLklkETc8MNXsfOXkDVRMweLHjzXDpWqJd8w==, tarball: file:.weavefe-tooling/weavefe-cli-0.5.0.tgz}
-    version: 0.5.0
+  '@weavefe/cli@file:.weavefe-tooling/weavefe-cli-0.7.0.tgz':
+    resolution: {integrity: sha512-zZJjnMH5sX5JoaJbdUJHFOIxEIBONcP1bjb3rGZeBrMlH1pZms1V4e5UJtdPj9bbV9l/Wc2uO7dTzBvHF8IALg==, tarball: file:.weavefe-tooling/weavefe-cli-0.7.0.tgz}
+    version: 0.7.0
     engines: {node: '>=22.13.0'}
     hasBin: true
 
@@ -768,6 +768,10 @@ packages:
   assertion-error@2.0.1:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
     engines: {node: '>=12'}
+
+  axe-core@4.11.1:
+    resolution: {integrity: sha512-BASOg+YwO2C+346x3LZOeoovTIoTrRqEsqMa6fmfAV0P+U9mFr9NsyOEpiYvFjbc64NMrSswhV50WdXzdb/Z5A==}
+    engines: {node: '>=4'}
 
   balanced-match@1.0.2:
     resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==}
@@ -990,6 +994,11 @@ packages:
   flatted@3.6.1:
     resolution: {integrity: sha512-y+dSAAo8rcx1/R6Z3XbZkNN2bou7nx+EhemVqSpklBZdLCxJbtCG4WnuGXrDanpFht8umbN0+4BLlf8wtDoLhg==}
 
+  fsevents@2.3.2:
+    resolution: {integrity: sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==}
+    engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
+    os: [darwin]
+
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
@@ -1159,14 +1168,14 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
-  playwright-core@1.66.1:
-    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
-    engines: {node: '>=20'}
+  playwright-core@1.56.1:
+    resolution: {integrity: sha512-hutraynyn31F+Bifme+Ps9Vq59hKuUCz7H1kDOcBs+2oGguKkWTU50bBWrtz34OUWmIwpBTWDxaRPXrIXkgvmQ==}
+    engines: {node: '>=18'}
     hasBin: true
 
-  playwright@1.66.1:
-    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
-    engines: {node: '>=20'}
+  playwright@1.56.1:
+    resolution: {integrity: sha512-aFi5B0WovBHTEvpM3DzXTUaeN6eN0qWnTkKx4NQaH4Wvcmc153PdaY2UBdSYKaGYw+UyWXSVyxDUg5DoPEttjw==}
+    engines: {node: '>=18'}
     hasBin: true
 
   postcss-selector-parser@7.2.1:
@@ -1624,9 +1633,9 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.5
 
-  '@playwright/test@1.66.1':
+  '@playwright/test@1.56.1':
     dependencies:
-      playwright: 1.66.1
+      playwright: 1.56.1
 
   '@rolldown/pluginutils@1.1.2': {}
 
@@ -1965,25 +1974,27 @@ snapshots:
 
   '@vue/shared@3.5.48': {}
 
-  '@weavefe/agent-core@file:.weavefe-tooling/weavefe-agent-core-0.5.0.tgz':
+  '@weavefe/agent-core@file:.weavefe-tooling/weavefe-agent-core-0.7.0.tgz':
     dependencies:
       zod: 4.6.7
 
-  '@weavefe/agent-ui@file:.weavefe-tooling/weavefe-agent-ui-0.5.0.tgz(@weavefe/agent-core@file:.weavefe-tooling/weavefe-agent-core-0.5.0.tgz)(vue@3.5.48(typescript@5.9.3))':
+  '@weavefe/agent-ui@file:.weavefe-tooling/weavefe-agent-ui-0.7.0.tgz(@weavefe/agent-core@file:.weavefe-tooling/weavefe-agent-core-0.7.0.tgz)(vue@3.5.48(typescript@5.9.3))':
     dependencies:
-      '@weavefe/agent-core': file:.weavefe-tooling/weavefe-agent-core-0.5.0.tgz
+      '@weavefe/agent-core': file:.weavefe-tooling/weavefe-agent-core-0.7.0.tgz
       vue: 3.5.48(typescript@5.9.3)
 
-  '@weavefe/agent-vue@file:.weavefe-tooling/weavefe-agent-vue-0.5.0.tgz(@weavefe/agent-core@file:.weavefe-tooling/weavefe-agent-core-0.5.0.tgz)(vue@3.5.48(typescript@5.9.3))':
+  '@weavefe/agent-vue@file:.weavefe-tooling/weavefe-agent-vue-0.7.0.tgz(@weavefe/agent-core@file:.weavefe-tooling/weavefe-agent-core-0.7.0.tgz)(vue@3.5.48(typescript@5.9.3))':
     dependencies:
-      '@weavefe/agent-core': file:.weavefe-tooling/weavefe-agent-core-0.5.0.tgz
+      '@weavefe/agent-core': file:.weavefe-tooling/weavefe-agent-core-0.7.0.tgz
       vue: 3.5.48(typescript@5.9.3)
 
-  '@weavefe/cli@file:.weavefe-tooling/weavefe-cli-0.5.0.tgz':
+  '@weavefe/cli@file:.weavefe-tooling/weavefe-cli-0.7.0.tgz':
     dependencies:
       '@vue/compiler-sfc': 3.5.48
+      axe-core: 4.11.1
       commander: 14.0.3
       fast-glob: 3.3.3
+      playwright: 1.56.1
       typescript: 5.9.3
       yaml: 2.9.1
       zod: 4.6.7
@@ -2010,6 +2021,8 @@ snapshots:
   argparse@2.0.1: {}
 
   assertion-error@2.0.1: {}
+
+  axe-core@4.11.1: {}
 
   balanced-match@1.0.2: {}
 
@@ -2258,6 +2271,9 @@ snapshots:
 
   flatted@3.6.1: {}
 
+  fsevents@2.3.2:
+    optional: true
+
   fsevents@2.3.3:
     optional: true
 
@@ -2405,11 +2421,13 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  playwright-core@1.66.1: {}
+  playwright-core@1.56.1: {}
 
-  playwright@1.66.1:
+  playwright@1.56.1:
     dependencies:
-      playwright-core: 1.66.1
+      playwright-core: 1.56.1
+    optionalDependencies:
+      fsevents: 2.3.2
 
   postcss-selector-parser@7.2.1:
     dependencies:

@@ -4,7 +4,7 @@ import OrdersPage from '@/pages/OrdersPage.vue'
 <template>
   <div class="shell">
     <aside class="sidebar">
-      <div class="brand"><span class="brand-mark">W</span><span>WeaveFE Studio</span></div>
+      <div class="brand"><span class="brand-mark">W</span><span>工作台</span></div>
       <div class="nav-label">业务管理</div>
       <div class="nav-item">订单管理</div>
     </aside>

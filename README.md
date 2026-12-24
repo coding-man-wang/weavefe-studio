@@ -1,15 +1,15 @@
-# WeaveFE Studio
+# WeaveFE Studio · V0.7.0
 
-基于 WeaveFE 构建的独立参考工程与作品集展示平台，包含业务后台、组件工作台、Agent 控制台及 CI/CD 验证。业务数据与 Agent 后端使用本地模拟，无需连接真实后端服务。
+WeaveFE Vue 后台管理工程模板。示例使用本地模拟订单数据，无需启动后端。
 
 ## 本地运行
 
-1. 使用 Node.js 22.13 或以上版本、与 packageManager 字段一致的 pnpm 版本；在根目录执行 `pnpm install --frozen-lockfile`。
+1. 使用 Node.js 22.13 或以上版本、与 packageManager 字段一致的 pnpm 版本；在根目录执行 `pnpm install`。
 2. 执行 `pnpm dev`，打开业务后台；另一个终端运行 `pnpm dev:workbench` 打开组件工作台。
 3. 执行 `pnpm verify`，依次完成代码规范、类型、架构、组件契约、单元测试和构建检查。
 4. 执行 `pnpm context`，生成可重新构建的源码索引。
 5. 使用 `pnpm exec weavefe generate feature users --app admin --dry-run --json` 预览新模块，或根据 AGENTS.md 的约定直接创建源码。
-6. 启用持续集成（CI）之前，请提交随工程提供的 pnpm-lock.yaml 和 .weavefe-tooling/ 下的四个本地 npm 安装包（尚未发布到 npm）。
+6. 启用持续集成（CI）之前，请提交首次安装生成的 pnpm-lock.yaml 与 .weavefe-tooling/weavefe-cli-0.7.0.tgz（本地构建的 npm 安装包，尚未发布到仓库）。
 
 不要直接编辑生成的 .weavefe/index.json。模块会自动发现，使用模块生成器是可选的。
 
@@ -37,5 +37,9 @@
 - pnpm exec weavefe ci run --base HEAD^：执行实际验证，输出运行 ID 和 report.html。
 - pnpm exec weavefe ci gate --run-id <RUN_ID>：重新核验版本、任务、日志和制品。
 - 首次需全量验证时执行 pnpm --dir apps/agent-console exec playwright install chromium，Linux CI 使用 --with-deps；然后 pnpm exec weavefe ci run --full。未安装浏览器时，必要浏览器任务失败阻断。
-- 完整制品可以执行 pnpm exec weavefe ci promote --run-id <RUN_ID> --environment test，再提升 staging；只操作 .weavefe/ci/environments/。
+- 完整制品可以执行 pnpm exec weavefe ci promote --run-id <RUN_ID> --environment test，再提升 staging；只操作 .weavefe/ci/environments/，不会部署真实服务器。
 - .github/workflows/ci.yml 默认 PR 增量、push / 手动触发全量；staging 环境需要仓库管理员自行配置审批。报告和制品由 CI 上传。分支保护需自行配置。
+
+## Quality Workbench
+
+安装浏览器：pnpm --dir apps/agent-console exec playwright install chromium；构建：pnpm --dir apps/admin build；测量：pnpm quality。打开命令输出的 report.html。默认报告 axe 可访问性观察，配置 maxA11yViolations 可启用硬门禁。
