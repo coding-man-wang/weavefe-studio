@@ -5,6 +5,7 @@ defineProps<{ title: string; description?: string }>()
   <header class="page-title">
     <h1>{{ title }}</h1>
     <p v-if="description">{{ description }}</p>
+    <div>ci执行验证修改（后续删除）</div>
   </header>
 </template>
 <style scoped>
