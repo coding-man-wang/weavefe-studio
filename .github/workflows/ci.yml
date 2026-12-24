@@ -21,7 +21,7 @@ concurrency:
 jobs:
   verify:
     name: WeaveFE verification
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     outputs:
       run_id: ${{ steps.execute.outputs.run_id }}
@@ -133,7 +133,7 @@ jobs:
     name: Deploy verified Pages release
     if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.ref == 'refs/heads/main'
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read

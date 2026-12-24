@@ -46,3 +46,7 @@ Studio 使用 WeaveFE V0.7 CLI，保留既有架构、组件、功能和浏览�
 - 线上版本摘要核验通过，才算真实部署验证完成。
 - 本次只规划一个 Pages 实际环境。独立 Preview/Staging 环境与跨运行版本回滚尚未实现；不能把旧本地 promote/rollback 当成真实部署或回滚。需在至少两个实际部署版本后补齐基于保留制品的回滚机制。
 - Agent 控制台保留真实浏览器测试，其模拟 API 只在本地开发/预览服务运行，不放进静态 Pages。
+
+## Runner 兼容性
+
+远程 PR 首次执行 run 51550567549 已通过工具包检查、冻结安装和计划生成，但 ubuntu-latest 使用 Ubuntu 26.04，锁定 Playwright 1.56.1 无法安装 Chromium。验证与部署 Runner 固定 ubuntu-24.04（该 Playwright 版本的 nativeDeps 与下载映射均包含 Ubuntu 24.04）。不升级或修改现有 lockfile，不跳过浏览器。
