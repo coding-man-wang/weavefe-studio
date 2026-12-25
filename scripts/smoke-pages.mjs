@@ -83,4 +83,9 @@ try{
   assert(requests.some(url=>url.endsWith('/engineering-evidence.json')))
   assert.equal((await page.request.get(base+'release.json')).status(),200)
   console.log(JSON.stringify({status:'passed',prefix,headSha:release.headSha,runId:id,verifiedFiles:release.files.length,requests:requests.length,apps:['admin','workbench','engineering'],evidenceTamperRejected:true,browser:browser.version(),errors},null,2))
+  assert(errors.length===0,errors.join('\n'))
+  assert(requests.some(url=>url.includes('/admin/assets/')&&url.endsWith('.js')))
+  assert(requests.some(url=>url.includes('/workbench/assets/')&&url.endsWith('.js')))
+  assert.equal((await page.request.get(base+'release.json')).status(),200)
+  console.log(JSON.stringify({status:'passed',prefix,headSha:release.headSha,runId:id,verifiedFiles:release.files.length,requests:requests.length,apps:['admin','workbench'],browser:browser.version(),errors},null,2))
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
