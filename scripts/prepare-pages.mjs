@@ -24,11 +24,7 @@ const writeJson=(file,v)=>fs.writeFileSync(file,JSON.stringify(v,null,2)+'\n',{f
 
 function summary(verification,release){
   const pipeline=release.actions?'<a href="'+esc(release.actions.url)+'">查看 GitHub Actions 原始记录</a>':'<span>本地验证：尚未执行远程流水线。</span>'
-<<<<<<< HEAD
   return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeaveFE Studio · 交付制品</title><style>body{margin:0;background:#f4f6f8;color:#20313b;font:16px/1.65 system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:48px 24px}h1{font-size:36px;line-height:1.2;margin:0}p{color:#546575;overflow-wrap:anywhere}section{background:white;border:1px solid #dbe3ea;border-radius:14px;padding:22px;margin:20px 0}a{color:#097568}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}nav a{background:white;border:1px solid #dbe3ea;border-radius:12px;padding:20px;font-weight:600;text-decoration:none}small{color:#61717b}code{overflow-wrap:anywhere}</style><main><h1>WeaveFE Studio</h1><p>由完整 CI 验证制品生成 · 业务数据为示例数据</p><nav><a href="./admin/">订单管理 →</a><a href="./workbench/">组件工作台 →</a><a href="./engineering/">工程工作台 →</a></nav><section><h2>工程交付证据</h2><p>门禁：通过 · '+verification.passedTasks+'/'+verification.plannedTasks+' 项任务 · '+esc(release.source)+'</p><p>Git Commit：<code>'+esc(release.headSha)+'</code></p><p>WeaveFE Run：<code>'+esc(release.runId)+'</code></p><p>'+pipeline+' · <a href="./release.json">制品摘要（JSON）</a></p><small>此页面并不自行证明已经部署；实际部署结果以 GitHub Pages 部署及远程内容校验为准。Agent 控制台依赖本地模拟服务，暂不发布到静态站点。</small></section></main></html>'
-=======
-  return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeaveFE Studio · 交付制品</title><style>body{margin:0;background:#f4f6f8;color:#20313b;font:16px/1.65 system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:48px 24px}h1{font-size:36px;line-height:1.2;margin:0}p{color:#546575;overflow-wrap:anywhere}section{background:white;border:1px solid #dbe3ea;border-radius:14px;padding:22px;margin:20px 0}a{color:#097568}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}nav a{background:white;border:1px solid #dbe3ea;border-radius:12px;padding:20px;font-weight:600;text-decoration:none}small{color:#61717b}code{overflow-wrap:anywhere}</style><main><h1>WeaveFE Studio</h1><p>由完整 CI 验证制品生成 · 业务数据为示例数据</p><nav><a href="./admin/">订单管理 →</a><a href="./workbench/">组件工作台 →</a></nav><section><h2>工程交付证据</h2><p>门禁：通过 · '+verification.passedTasks+'/'+verification.plannedTasks+' 项任务 · '+esc(release.source)+'</p><p>Git Commit：<code>'+esc(release.headSha)+'</code></p><p>WeaveFE Run：<code>'+esc(release.runId)+'</code></p><p>'+pipeline+' · <a href="./release.json">制品摘要（JSON）</a></p><small>此页面并不自行证明已经部署；实际部署结果以 GitHub Pages 部署及远程内容校验为准。Agent 控制台依赖本地模拟服务，暂不发布到静态站点。</small></section></main></html>'
->>>>>>> 71bb980d50660c958d84f469146a940846d459ca
 }
 
 export function preparePages({runId,expectedHead,expectedArtifactDigest}){
@@ -47,11 +43,7 @@ export function preparePages({runId,expectedHead,expectedArtifactDigest}){
   const manifest=json(dir,'artifact-manifest.json'), plan=json(dir,'plan.json'), execution=json(dir,'execution.json')
   if(manifest.complete!==true||plan.impact.strategy!=='full'||manifest.runId!==runId||manifest.headSha!==actualHead||execution.headSha!==actualHead||execution.runId!==runId)throw Error('只接受绑定当前 HEAD 的全量验证制品')
   if(execution.results.length!==plan.tasks.length||!execution.results.every(t=>t.status==='passed'&&t.exitCode===0))throw Error('验证任务不完整或存在失败')
-<<<<<<< HEAD
   const targets=[{app:'apps/admin',prefix:'admin'},{app:'apps/workbench',prefix:'workbench'},{app:'apps/engineering-console',prefix:'engineering'}]
-=======
-  const targets=[{app:'apps/admin',prefix:'admin'},{app:'apps/workbench',prefix:'workbench'}]
->>>>>>> 71bb980d50660c958d84f469146a940846d459ca
   const verifiedTargets=targets.every(x=>manifest.apps.includes(x.app))
   if(!verifiedTargets)throw Error('缺少部署应用的完整制品')
   const artifactRoot=safe(dir,'artifacts')
@@ -87,13 +79,10 @@ export function preparePages({runId,expectedHead,expectedArtifactDigest}){
       actions={repository:repo,runId:id,runAttempt:attempt,url:'https://github.com/'+repo+'/actions/runs/'+id}
     }
     const release={schemaVersion:1,source:actions?'github-actions':'local',headSha:actualHead,runId,artifactDigest:gate.artifactDigest,verification,actions,apps:targets.map(t=>t.prefix),files}
-<<<<<<< HEAD
     const evidence=projectEngineeringEvidence({release,plan,execution,qualityReports:readQualityReports(dir,plan,execution)})
     writeJson(safe(temp,'engineering-evidence.json'),evidence)
     const publicEvidence=fs.readFileSync(safe(temp,'engineering-evidence.json'))
     files.push({path:'engineering-evidence.json',size:publicEvidence.length,sha256:hash(publicEvidence)})
-=======
->>>>>>> 71bb980d50660c958d84f469146a940846d459ca
     fs.writeFileSync(safe(temp,'index.html'),summary(verification,release),{flag:'wx'})
     const landing=fs.readFileSync(safe(temp,'index.html'))
     files.push({path:'index.html',size:landing.length,sha256:hash(landing)})
