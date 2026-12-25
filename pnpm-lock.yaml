@@ -98,6 +98,37 @@ importers:
         specifier: ^3.1.2
         version: 3.4.4(typescript@5.9.3)
 
+  apps/engineering-console:
+    dependencies:
+      '@weavefe-studio/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      vue:
+        specifier: ^3.5.24
+        version: 3.5.48(typescript@5.9.3)
+    devDependencies:
+      '@types/node':
+        specifier: ^22.15.0
+        version: 22.20.8
+      '@vitejs/plugin-vue':
+        specifier: ^6.0.1
+        version: 6.1.2(vite@7.3.8(@types/node@22.20.8)(yaml@2.9.1))(vue@3.5.48(typescript@5.9.3))
+      happy-dom:
+        specifier: ^20.0.0
+        version: 20.14.6
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vite:
+        specifier: ^7.2.2
+        version: 7.3.8(@types/node@22.20.8)(yaml@2.9.1)
+      vitest:
+        specifier: ^3.2.4
+        version: 3.2.7(@types/node@22.20.8)(happy-dom@20.14.6)(supports-color@7.2.0)(yaml@2.9.1)
+      vue-tsc:
+        specifier: ^3.1.2
+        version: 3.4.4(typescript@5.9.3)
+
   apps/workbench:
     dependencies:
       '@weavefe-studio/ui':
