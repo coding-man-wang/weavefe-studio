@@ -67,3 +67,7 @@ node scripts/preview-pages.mjs $RunId
 - 15 分钟：查看 CI Task DAG、质量实测、release.json 与原始 Actions；本地启动 Agent 控制台，说明何为模拟服务。源码链接用于深入阅读当前工程。Benchmark 归档和 npm 公开发布留待证据完成。
 
 当前不展示生产 RUM、真实 Agent 线上运行或未经核验的 npm 发布。
+
+## V0.9.2 · 真实 Benchmark 证据入口
+
+新增 `benchmark/` 和 `benchmark-evidence.json`，与现有门禁制品和发布清单一起生成。只从已归档的本地实验公开投影加载；不将 fixture、历史 HTML 或人工截图冒充原始证据。具体导入步骤见 [BENCHMARK_EVIDENCE.md](BENCHMARK_EVIDENCE.md)。

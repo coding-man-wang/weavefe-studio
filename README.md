@@ -69,3 +69,7 @@ Pages 根入口升级为统一的工程作品集：三项在线工作台、脚�
 ## V0.9.1 · 在线工程体验
 
 Pages 新增 `/agent/`（真实 SDK + 浏览器内存模拟协议事件）与 `/cli/`（发布组装阶段真实 CLI 固定命令结果回放）。保留本地真实 HTTP/SSE 演示，在线不调用模型、远程 API 或执行真实命令。两个入口与当前发布清单绑定，不新增依赖或修改流水线策略。详见 [在线体验指南](docs/ONLINE_EXPERIENCE.md)。
+
+### V0.9.2 · Benchmark 实验证据
+
+门户加入独立的 `benchmark/` 页面。原始实验记录由维护者本地校验并生成公开投影，GitHub Pages 仅展示脱敏后的 A/B 任务、断言、耗时和摘要；无证据时为空态。详见 [Benchmark 证据归档](docs/BENCHMARK_EVIDENCE.md)。

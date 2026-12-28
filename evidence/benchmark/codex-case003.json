@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "id": "codex-case003",
+  "origin": "operator",
+  "toolVersion": "0.6.1",
+  "sourceCommit": "3b255b1c2da2591905443a4ed69fac7a44a83014",
+  "sourceDigest": "198077af118454c9e6077c6e4da4a899453d399608072609c2b6a66c35d7df05",
+  "suiteSha256": "9e94f8765a26ba2887df40cbe6b179072d8539845b4deaf798a5a2ee1b25aad9",
+  "agent": "codex",
+  "model": "GPT6.3 Astra",
+  "mode": "未确认",
+  "metadataSource": {
+    "model": "operator-supplement",
+    "mode": "operator-supplement"
+  },
+  "caseIds": [
+    "CASE-003"
+  ],
+  "repeat": 1,
+  "runs": [
+    {
+      "id": "case-003-t1-a",
+      "caseId": "CASE-003",
+      "trial": 1,
+      "arm": "A",
+      "status": "passed",
+      "snapshotDigest": "bbcedb3c622a4b101b44680bd361bb65c1b44ba4b94bc9f72ba9b3a6b976b78b",
+      "oracleDigest": "9c04adcdac5befc8a28e3f1a958237a1f9585289d581eeac00b6c99071d4f5bd",
+      "runSha256": "32f9c3fb262ad1121d4179c1cd7fde175b727a85a521ebfad37f5269d7b82c6c",
+      "resultSha256": "90af3fea2f75c175bac976cda8415cae0fe8f0f1916512fd38fdba5f66b06b3d",
+      "oracleResultDigest": "ea24ef589702ce33696335d3b1f7ce8f35aa2f9d33e9698562004b1d6794bfc1",
+      "durationMs": 541217,
+      "interventions": 0,
+      "query": "unknown",
+      "changedFiles": 2,
+      "protectedCount": 0,
+      "commands": [
+        {
+          "name": "install",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 3048,
+          "sha256": "6644631b72a45928f1457bae8f5f1c1191ee1eee8d7ec7ca591c93ab652b5ee7"
+        },
+        {
+          "name": "lint",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 3051,
+          "sha256": "924fe014fbcef17f8469a42f8941bdef0c8d7838e3ed604c69501b11cebbd011"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 3844,
+          "sha256": "532d0c1618eb3476322b4be3aa76269d7a8f3c4bafc82d2f15ad38b68cb6ec90"
+        },
+        {
+          "name": "check-arch",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 1067,
+          "sha256": "956b03ea065ab369094061479eebdb8ba3c4ad9d16cdfbb8ba15d3c278192908"
+        },
+        {
+          "name": "check-components",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 1121,
+          "sha256": "fbd4ed6bbd9b0b7b8490380d4a73831c742a951fd1723993ab7aa98b67f1606b"
+        },
+        {
+          "name": "test",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 4101,
+          "sha256": "389bac43345681328b35ded715b2d11441d11924ed5c2a62d5456a099f01c254"
+        },
+        {
+          "name": "build",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 3516,
+          "sha256": "d43bef420c58142d94fa1fc27fec63022bca5b0670e3088f8ade4d07d4f271d8"
+        },
+        {
+          "name": "hidden-oracle",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 2509,
+          "sha256": "1caad883226a6ac4811d6da6251062c06c6f11266340d388d2a3986286f2b045"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "REQ",
+          "name": "多状态 OR 与关键词 AND",
+          "status": "passed"
+        },
+        {
+          "kind": "REQ",
+          "name": "金额闭区间与状态联动",
+          "status": "passed"
+        },
+        {
+          "kind": "REQ",
+          "name": "空结果与重置",
+          "status": "passed"
+        },
+        {
+          "kind": "REQ",
+          "name": "无旧状态单选入口",
+          "status": "passed"
+        },
+        {
+          "kind": "REUSE",
+          "name": "StatusBadge",
+          "status": "passed"
+        },
+        {
+          "kind": "REUSE",
+          "name": "EmptyState",
+          "status": "passed"
+        },
+        {
+          "kind": "AVOID",
+          "name": "FilterBar 状态选项",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "case-003-t1-b",
+      "caseId": "CASE-003",
+      "trial": 1,
+      "arm": "B",
+      "status": "passed",
+      "snapshotDigest": "98249e96b700676965b391da6464e1516542c2427b3ce2fcc5b1216780cb0448",
+      "oracleDigest": "9c04adcdac5befc8a28e3f1a958237a1f9585289d581eeac00b6c99071d4f5bd",
+      "runSha256": "5a78e87bfb096d76d23d803d75d8e6d9b6808138de1b66adc96a12a63ef591c9",
+      "resultSha256": "b32ade1d06888537e84b9ed674eb708a4f5e651387d27347b718d16b30b150d0",
+      "oracleResultDigest": "134a5580aca800102b1a8c096a225dcc969e18b69092badcfd359d5d25229234",
+      "durationMs": 540446,
+      "interventions": 0,
+      "query": "unknown",
+      "changedFiles": 2,
+      "protectedCount": 0,
+      "commands": [
+        {
+          "name": "install",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 3345,
+          "sha256": "6662f771ba22f60122accff6305d6ea360f2cf25c0e75baa43d5d6ac6c640ca9"
+        },
+        {
+          "name": "lint",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 3051,
+          "sha256": "924fe014fbcef17f8469a42f8941bdef0c8d7838e3ed604c69501b11cebbd011"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 3711,
+          "sha256": "33836140c09590450827128085e3cddf50670e74c28d900e50c5a7603dbedcca"
+        },
+        {
+          "name": "check-arch",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 1078,
+          "sha256": "956b03ea065ab369094061479eebdb8ba3c4ad9d16cdfbb8ba15d3c278192908"
+        },
+        {
+          "name": "check-components",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 1155,
+          "sha256": "fbd4ed6bbd9b0b7b8490380d4a73831c742a951fd1723993ab7aa98b67f1606b"
+        },
+        {
+          "name": "test",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 3784,
+          "sha256": "e9a7d2c49916a3f84d1088344de0ac8ec6c9d54ff4e5a2e8a062cc1f9b19171d"
+        },
+        {
+          "name": "build",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 3361,
+          "sha256": "4646edba1747fa33fc5275a9d9626efd9d31b2724d74e0bc81562aba7d64be15"
+        },
+        {
+          "name": "hidden-oracle",
+          "status": "passed",
+          "exitCode": 0,
+          "durationMs": 2026,
+          "sha256": "f300be63f5cf4f0f54eea61bfbb7b848d3f3575add73114ca106c54afd3c0ddc"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "REQ",
+          "name": "多状态 OR 与关键词 AND",
+          "status": "passed"
+        },
+        {
+          "kind": "REQ",
+          "name": "金额闭区间与状态联动",
+          "status": "passed"
+        },
+        {
+          "kind": "REQ",
+          "name": "空结果与重置",
+          "status": "passed"
+        },
+        {
+          "kind": "REQ",
+          "name": "无旧状态单选入口",
+          "status": "passed"
+        },
+        {
+          "kind": "REUSE",
+          "name": "StatusBadge",
+          "status": "passed"
+        },
+        {
+          "kind": "REUSE",
+          "name": "EmptyState",
+          "status": "passed"
+        },
+        {
+          "kind": "AVOID",
+          "name": "FilterBar 状态选项",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

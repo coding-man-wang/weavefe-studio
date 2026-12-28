@@ -59,14 +59,15 @@ const cards = [
   {icon:'CI / Gate',state:'在线 · 制品证据',title:'工程工作台',description:'查阅当前制品的任务依赖、门禁结果、性能预算、实测样本与远程运行查询。',link:'./engineering/',action:'工程工作台 →'},
   {icon:'CLI / Context',state:'在线 · 真实命令回放',title:'脚手架与工程知识',description:'查看当前提交的实际组件检索、契约、模块 dry-run 与架构检查结果；在线只读回放。',link:'./cli/',action:'CLI 实验室 →'},
   {icon:'SDK / SSE',state:'在线 · 浏览器模拟',title:'Agent 前端 SDK',description:'实际运行 SDK 的事件归约、断流重连、审批绑定与只读工件检查；模拟事件，不执行模型或仓库操作。',link:'./agent/',action:'Agent 控制台 →'},
-  {icon:'A/B / Benchmark',state:'证据待归档',title:'AI 研发效能评测',description:'对同一任务开展原生 Agent 与 WeaveFE 辅助的配对实验，独立检查功能、复用、约束和耗时。',link:'#benchmark',action:'评测设计与边界 →'}
+  {icon:'A/B / Benchmark',state:'证据待归档',title:'AI 研发效能评测',description:'对同一任务开展原生 Agent 与 WeaveFE 辅助的配对实验，独立检查功能、复用、约束和耗时。',link:'./benchmark/',action:'研发效能评测 →'}
 ]
 function renderCard(c) {
   return `<article class="card"><span class="icon">${c.icon}</span><span class="tag${c.state.startsWith('在线')?'':' local'}">${c.state}</span><h3>${c.title}</h3><p>${c.description}</p>${c.command?`<code class="command">${c.command}</code>`:''}<a href="${c.link}">${c.action}</a></article>`
 }
 
 // 调用者必须先重新核验 CI gate；这里不是独立的门禁或部署证明。
-export function renderPortfolio(release, tooling) {
+export function renderPortfolio(release, tooling, benchmarkBatches = 0) {
+  if (!Number.isSafeInteger(benchmarkBatches) || benchmarkBatches < 0) throw Error('评测批次数量非法')
   validate(release, tooling)
   const remote = release.source === 'github-actions'
   const {passedTasks,plannedTasks} = release.verification
@@ -91,7 +92,7 @@ export function renderPortfolio(release, tooling) {
 <p>不要求所有代码通过生成器创建；门禁不依赖 LLM 自我判断。</p></div></div></section>
 <div class="wrap">
 <section class="strip" aria-label="当前制品摘要"><div class="stat"><span>全量 CI 门禁</span><strong>${passedTasks}/${plannedTasks}</strong><small>任务通过 / 应执行</small></div><div class="stat"><span>验证来源</span><strong>${remote?'Actions':'本地 CI'}</strong><small>${remote?'GitHub Actions 制品':'非远程流水线'}</small></div><div class="stat"><span>可体验应用</span><strong>${release.apps.length}</strong><small>后台 · 组件 · 工程 · Agent</small></div><div class="stat"><span>Studio 工具包</span><strong>v${escape(tooling.version)}</strong><small>${toolingLabel}</small></div></section>
-<section class="section" id="workspaces"><div class="section-title"><div><h2>工程能力与体验入口</h2><p>四个应用与 CLI 回放来自当前制品；Agent 使用浏览器模拟协议事件。</p></div></div><div class="cards">${cards.map(renderCard).join('')}</div></section>
+<section class="section" id="workspaces"><div class="section-title"><div><h2>工程能力与体验入口</h2><p>四个应用与 CLI 回放来自当前制品；Agent 使用浏览器模拟协议事件。</p></div></div><div class="cards">${cards.map(c=>renderCard(c.link==='./benchmark/'?{...c,state:benchmarkBatches?'在线 · 真实记录投影':'在线 · 证据待导入'}:c)).join('')}</div></section>
 <section class="section" id="architecture"><div class="section-title"><div><h2>整体架构</h2><p>WeaveFE 是工程基础设施，Studio 是应用与验证场景；两者独立迭代。</p></div></div>
 <div class="arch-grid"><article class="panel"><h3>WeaveFE · 工具链与工程约束</h3><div class="layers"><div class="layer"><strong>项目接入</strong><span>create-weavefe / CLI · 新建与存量接入</span></div><div class="layer"><strong>事实层</strong><span>源码索引 · 组件 Registry · Policy</span></div><div class="layer"><strong>消费入口</strong><span>CLI / MCP · 自研与外部 Coding Agent</span></div><div class="layer"><strong>验证层</strong><span>架构检查 · 组件契约 · CI / Quality</span></div></div><div class="boundary"><strong>设计边界：</strong>知识帮助生成，确定性验证负责阻断。不内置 LLM，不用 Schema 代替复杂业务源码。</div><div class="link-row"><a href="${coreRepo}">工具链源码 ↗</a></div></article>
 <article class="panel"><h3>WeaveFE Studio · 应用与运行生态</h3><div class="layers"><div class="layer"><strong>应用层</strong><span>admin · workbench · engineering-console · agent-console</span></div><div class="layer"><strong>共享层</strong><span>packages/ui · 真实 Vue 组件与契约</span></div><div class="layer"><strong>Agent 交互</strong><span>agent-core / agent-vue / agent-ui</span></div><div class="layer"><strong>交付层</strong><span>GitHub Actions · 验证制品 · Pages</span></div></div><div class="boundary"><strong>设计边界：</strong>Agent SDK 管理客户端事件与交互，不是 Coding Agent 执行引擎；后端任务状态由服务端事件推进。</div><div class="link-row"><a href="${studioRepo}">Studio 源码 ↗</a></div></article></div></section>
@@ -104,7 +105,7 @@ pnpm dev</pre><p>使用与 packageManager 一致的 pnpm 版本。另开终端�
 pnpm context
 pnpm components search "订单 筛选" --json
 pnpm check:arch
-pnpm check:components</pre><p>既可通过 CLI 生成模块，也可手写模块；索引和约束检查基于实际源码。</p></article><article class="panel" id="agent"><h3>Agent SDK · 本地 HTTP 演示</h3><pre>pnpm dev:agent</pre><p>在启动输出的本地地址访问 Agent 控制台，体验 SSE 事件流、正常审批、断流自动重连或验证失败场景。无需 API Key。</p><div class="boundary"><strong>运行边界：</strong>本地 HTTP/SSE 与静态 Pages 共用固定事件引擎。Pages 的内存 fetch 适配器不请求 API；FE-Agent 工件只读解析，不上传。真实后端接入需要独立协议服务、认证与授权。</div><div class="link-row"><a href="${studioRepo}/tree/main/apps/agent-console">Agent 控制台源码 ↗</a></div></article><article class="panel" id="benchmark"><h3>AI Benchmark · 研发效能评测</h3><p>同一 Git 基线、同一任务、同一 Agent / 模型 / 模式，比较原生研发（A）与 WeaveFE 辅助（B）。独立验证功能覆盖、组件复用、不适用约束与墙钟耗时。</p><div class="boundary">已有小规模本地实验；本版本尚未归档完整原始证据，因此不展示效率提升百分比或普遍收益结论。</div></article><article class="panel"><h3>完整交付路径</h3><p>全量 CI → 重新核验 Gate → 组装同一构建制品 → 浏览器检查 → 维护者明确授权发布 → 线上文件摘要校验。</p><p>日常 PR 保留增量验证；仅全量验证制品进入 Pages 组装，发布默认关闭。</p><div class="link-row"><a href="${studioRepo}/actions">查看仓库 Actions ↗</a><a href="${studioRepo}/blob/main/docs/REMOTE_DELIVERY.md">交付指南 ↗</a></div></article></div></section>
+pnpm check:components</pre><p>既可通过 CLI 生成模块，也可手写模块；索引和约束检查基于实际源码。</p></article><article class="panel" id="agent"><h3>Agent SDK · 本地 HTTP 演示</h3><pre>pnpm dev:agent</pre><p>在启动输出的本地地址访问 Agent 控制台，体验 SSE 事件流、正常审批、断流自动重连或验证失败场景。无需 API Key。</p><div class="boundary"><strong>运行边界：</strong>本地 HTTP/SSE 与静态 Pages 共用固定事件引擎。Pages 的内存 fetch 适配器不请求 API；FE-Agent 工件只读解析，不上传。真实后端接入需要独立协议服务、认证与授权。</div><div class="link-row"><a href="${studioRepo}/tree/main/apps/agent-console">Agent 控制台源码 ↗</a></div></article><article class="panel" id="benchmark"><h3>AI Benchmark · 研发效能评测</h3><p>同一 Git 基线、同一任务、同一 Agent / 模型 / 模式，比较原生研发（A）与 WeaveFE 辅助（B）。独立验证功能覆盖、组件复用、不适用约束与墙钟耗时。</p><div class="boundary">${benchmarkBatches?'已导入 '+benchmarkBatches+' 个实验批次；公开投影不等于原始会话核验。':'本版本尚未归档完整原始证据，不展示效率提升百分比。'} <a href="./benchmark/">查看实验记录与评测边界</a>。</div></article><article class="panel"><h3>完整交付路径</h3><p>全量 CI → 重新核验 Gate → 组装同一构建制品 → 浏览器检查 → 维护者明确授权发布 → 线上文件摘要校验。</p><p>日常 PR 保留增量验证；仅全量验证制品进入 Pages 组装，发布默认关闭。</p><div class="link-row"><a href="${studioRepo}/actions">查看仓库 Actions ↗</a><a href="${studioRepo}/blob/main/docs/REMOTE_DELIVERY.md">交付指南 ↗</a></div></article></div></section>
 </div></main>
-<footer><div class="wrap"><span>WeaveFE Studio · 个人开源工程作品集</span><span><a href="${coreRepo}">WeaveFE</a> · <a href="${studioRepo}">Studio</a> · 门户 V0.9.1</span></div></footer></body></html>`
+<footer><div class="wrap"><span>WeaveFE Studio · 个人开源工程作品集</span><span><a href="${coreRepo}">WeaveFE</a> · <a href="${studioRepo}">Studio</a> · 门户 V0.9.2</span></div></footer></body></html>`
 }
