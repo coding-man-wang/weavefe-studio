@@ -57,3 +57,7 @@ WeaveFE Vue 后台管理工程模板。示例使用本地模拟订单数据，�
 新增独立 Vue 应用 `apps/engineering-console`，将完整 CI 的任务依赖、组件及架构检查、质量预算与交付身份投影为受校验的公开证据。Pages 根入口新增“工程工作台”；仅展示实际制品数据，远程运行记录按需查询公开 GitHub API。CLI/Agent SDK 仍使用锁定的 V0.7.0 工具包。
 
 本地预览可执行全量 CI 后运行 `node scripts/prepare-pages.mjs --run-id <runId>`、`node scripts/preview-pages.mjs <runId>`；开发服务器本身不生成验证证据。详见 [工程工作台](docs/ENGINEERING_WORKBENCH.md)。
+
+## V0.8.4 正式 npm 消费准备
+
+新增只读公共发行核验、隔离 lockfile 迁移和双模式工具依赖检查。准备代码本身不切换 V0.7.0 tarball；只有五个公共 npm 包实际下载与验证制品一致后才允许迁移到 0.8.3。操作及验证见 [Registry 接入指南](docs/REGISTRY_TOOLING.md)。

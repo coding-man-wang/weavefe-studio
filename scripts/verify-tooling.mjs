@@ -3,9 +3,19 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { dependencySpecs, isBundled, verifyRegistryLock, RECEIPT } from './registry-lock.mjs'
 
 // 仅依赖 Node 内置模块，能在 pnpm install 之前发现丢失的本地安装包。
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
+const specs=dependencySpecs(root)
+const receiptPath=path.join(root,RECEIPT)
+if(!isBundled(specs)){
+  if(!fs.existsSync(receiptPath))throw Error('Registry 模式缺少发布回执；请先完成公开发布与迁移')
+  execFileSync('git',['ls-files','--error-unmatch','--',RECEIPT],{cwd:root,stdio:'pipe'})
+  const verified=verifyRegistryLock(root,JSON.parse(fs.readFileSync(receiptPath,'utf8')))
+  console.log('Registry 工具包版本与回执、锁文件一致：'+verified.version)
+}else{
+if(fs.existsSync(receiptPath))throw Error('bundled 模式不能携带 Registry 发布回执')
 const expected=new Set(['@weavefe/cli','@weavefe/agent-core','@weavefe/agent-vue','@weavefe/agent-ui'])
 const seen=new Set(), lock=fs.readFileSync(path.join(root,'pnpm-lock.yaml'),'utf8')
 for(const name of ['package.json','apps/agent-console/package.json']){
@@ -27,3 +37,5 @@ for(const name of ['package.json','apps/agent-console/package.json']){
   }
 }
 if(seen.size!==expected.size)throw Error('工具依赖集合不完整：'+[...expected].filter(n=>!seen.has(n)).join(', '))
+
+}

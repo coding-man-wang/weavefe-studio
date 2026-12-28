@@ -29,7 +29,7 @@
     "ci:gate": "weavefe ci gate",
     "quality": "weavefe quality run --app admin",
     "dev:engineering": "pnpm --filter @weavefe-studio/engineering-console dev",
-    "test:publication": "node --test tests/public-evidence.test.mjs"
+    "test:publication": "node --test tests/public-evidence.test.mjs tests/registry-tooling.test.mjs"
   },
   "devDependencies": {
     "@weavefe/cli": "file:./.weavefe-tooling/weavefe-cli-0.7.0.tgz",
