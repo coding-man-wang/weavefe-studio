@@ -5,6 +5,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { projectEngineeringEvidence, readQualityReports } from './project-engineering-evidence.mjs'
 import { portfolioTooling, renderPortfolio } from './portfolio-page.mjs'
+import { captureCliEvidence, renderCliLab } from './cli-lab.mjs'
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const hash=buffer=>createHash('sha256').update(buffer).digest('hex')
@@ -38,7 +39,7 @@ export function preparePages({runId,expectedHead,expectedArtifactDigest}){
   const manifest=json(dir,'artifact-manifest.json'), plan=json(dir,'plan.json'), execution=json(dir,'execution.json')
   if(manifest.complete!==true||plan.impact.strategy!=='full'||manifest.runId!==runId||manifest.headSha!==actualHead||execution.headSha!==actualHead||execution.runId!==runId)throw Error('只接受绑定当前 HEAD 的全量验证制品')
   if(execution.results.length!==plan.tasks.length||!execution.results.every(t=>t.status==='passed'&&t.exitCode===0))throw Error('验证任务不完整或存在失败')
-  const targets=[{app:'apps/admin',prefix:'admin'},{app:'apps/workbench',prefix:'workbench'},{app:'apps/engineering-console',prefix:'engineering'}]
+  const targets=[{app:'apps/admin',prefix:'admin'},{app:'apps/workbench',prefix:'workbench'},{app:'apps/engineering-console',prefix:'engineering'},{app:'apps/agent-console',prefix:'agent'}]
   const verifiedTargets=targets.every(x=>manifest.apps.includes(x.app))
   if(!verifiedTargets)throw Error('缺少部署应用的完整制品')
   const artifactRoot=safe(dir,'artifacts')
@@ -78,6 +79,14 @@ export function preparePages({runId,expectedHead,expectedArtifactDigest}){
     writeJson(safe(temp,'engineering-evidence.json'),evidence)
     const publicEvidence=fs.readFileSync(safe(temp,'engineering-evidence.json'))
     files.push({path:'engineering-evidence.json',size:publicEvidence.length,sha256:hash(publicEvidence)})
+    const cliEvidence=captureCliEvidence(root,release)
+    writeJson(safe(temp,'cli-evidence.json'),cliEvidence)
+    fs.mkdirSync(safe(temp,'cli'))
+    fs.writeFileSync(safe(temp,'cli/index.html'),renderCliLab(cliEvidence),{flag:'wx'})
+    for(const p of ['cli-evidence.json','cli/index.html']){
+      const data=fs.readFileSync(safe(temp,p))
+      files.push({path:p,size:data.length,sha256:hash(data)})
+    }
     fs.writeFileSync(safe(temp,'index.html'),renderPortfolio(release,portfolioTooling(root)),{flag:'wx'})
     const landing=fs.readFileSync(safe(temp,'index.html'))
     files.push({path:'index.html',size:landing.length,sha256:hash(landing)})

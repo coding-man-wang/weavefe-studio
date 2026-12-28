@@ -17,4 +17,4 @@ function localAgentDemo():Plugin {
     },
   }
 }
-export default defineConfig({plugins:[vue(),localAgentDemo()],server:{host:'127.0.0.1'},preview:{host:'127.0.0.1'}})
+export default defineConfig({plugins:[vue(),localAgentDemo()],base:'./',server:{host:'127.0.0.1'},preview:{host:'127.0.0.1'}})

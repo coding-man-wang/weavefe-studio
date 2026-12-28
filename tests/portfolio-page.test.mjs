@@ -10,7 +10,7 @@ function fixture() {
     schemaVersion:1,source:'local',headSha:'a'.repeat(40),
     runId:'12345678-1234-1234-1234-123456789abc',artifactDigest:'b'.repeat(64),
     verification:{strategy:'full',plannedTasks:18,passedTasks:18},actions:null,
-    apps:['admin','workbench','engineering']
+    apps:['admin','workbench','engineering','agent']
   }
 }
 const bundled={mode:'bundled',version:'0.7.0'}
@@ -18,8 +18,9 @@ const bundled={mode:'bundled',version:'0.7.0'}
 test('门户仅使用当前验证制品身份，在线入口与本地指南分离',()=>{
   const r=fixture(),html=renderPortfolio(r,bundled)
   for(const value of [r.headSha,r.runId,r.artifactDigest,'18/18','本地 CI','v0.7.0','本地锁定 tarball'])assert(html.includes(value))
-  for(const href of ['./admin/','./workbench/','./engineering/','./release.json','./engineering-evidence.json','#agent','#benchmark'])assert(html.includes('href="'+href+'"'))
-  assert(!html.includes('href="./agent-console/'))
+  for(const href of ['./admin/','./workbench/','./engineering/','./cli/','./agent/','./release.json','./engineering-evidence.json','./cli-evidence.json','#benchmark'])assert(html.includes('href="'+href+'"'))
+  assert(html.includes('在线 · 浏览器模拟'))
+  assert(html.includes('在线 · 真实命令回放'))
   assert(html.includes('本版本尚未归档完整原始证据'))
   assert(html.includes('未切换公共 npm 依赖'))
   assert(!html.includes('<script'))
@@ -41,7 +42,8 @@ test('拒绝不完整身份、异常计数、未验证目标以及恶意 URL',()
     r=>{r.verification.passedTasks=17},
     r=>{r.verification.plannedTasks=r.verification.passedTasks=0},
     r=>{r.verification.strategy='affected'},
-    r=>{r.apps=['admin','workbench']},
+    r=>{r.apps=['admin','workbench','engineering']},
+    r=>{r.apps='admin workbench engineering agent'},
     r=>{r.headSha='<script>'},
     r=>{r.source='github-actions'},
     r=>{r.actions={}},
