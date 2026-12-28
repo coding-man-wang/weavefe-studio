@@ -19,4 +19,4 @@ const server=http.createServer((req,res)=>{
     res.writeHead(200,{'content-type':types[path.extname(file)]??'application/octet-stream','cache-control':'no-store'});res.end(fs.readFileSync(file))
   }catch{res.writeHead(400).end()}
 })
-server.listen(port,'127.0.0.1',()=>console.log('WeaveFE Studio: http://127.0.0.1:'+port+prefix+'engineering/'))
+server.listen(port,'127.0.0.1',()=>console.log('WeaveFE Studio: http://127.0.0.1:'+port+prefix))

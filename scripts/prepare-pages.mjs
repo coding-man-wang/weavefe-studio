@@ -4,6 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { projectEngineeringEvidence, readQualityReports } from './project-engineering-evidence.mjs'
+import { portfolioTooling, renderPortfolio } from './portfolio-page.mjs'
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const hash=buffer=>createHash('sha256').update(buffer).digest('hex')
@@ -19,13 +20,7 @@ const safe=(parent,relative)=>{
   return resolved
 }
 const json=(base,file)=>JSON.parse(fs.readFileSync(safe(base,file),'utf8'))
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const writeJson=(file,v)=>fs.writeFileSync(file,JSON.stringify(v,null,2)+'\n',{flag:'wx'})
-
-function summary(verification,release){
-  const pipeline=release.actions?'<a href="'+esc(release.actions.url)+'">查看 GitHub Actions 原始记录</a>':'<span>本地验证：尚未执行远程流水线。</span>'
-  return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeaveFE Studio · 交付制品</title><style>body{margin:0;background:#f4f6f8;color:#20313b;font:16px/1.65 system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:48px 24px}h1{font-size:36px;line-height:1.2;margin:0}p{color:#546575;overflow-wrap:anywhere}section{background:white;border:1px solid #dbe3ea;border-radius:14px;padding:22px;margin:20px 0}a{color:#097568}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}nav a{background:white;border:1px solid #dbe3ea;border-radius:12px;padding:20px;font-weight:600;text-decoration:none}small{color:#61717b}code{overflow-wrap:anywhere}</style><main><h1>WeaveFE Studio</h1><p>由完整 CI 验证制品生成 · 业务数据为示例数据</p><nav><a href="./admin/">订单管理 →</a><a href="./workbench/">组件工作台 →</a><a href="./engineering/">工程工作台 →</a></nav><section><h2>工程交付证据</h2><p>门禁：通过 · '+verification.passedTasks+'/'+verification.plannedTasks+' 项任务 · '+esc(release.source)+'</p><p>Git Commit：<code>'+esc(release.headSha)+'</code></p><p>WeaveFE Run：<code>'+esc(release.runId)+'</code></p><p>'+pipeline+' · <a href="./release.json">制品摘要（JSON）</a></p><small>此页面并不自行证明已经部署；实际部署结果以 GitHub Pages 部署及远程内容校验为准。Agent 控制台依赖本地模拟服务，暂不发布到静态站点。</small></section></main></html>'
-}
 
 export function preparePages({runId,expectedHead,expectedArtifactDigest}){
   if(!uuid.test(runId??''))throw Error('无效运行 ID')
@@ -83,7 +78,7 @@ export function preparePages({runId,expectedHead,expectedArtifactDigest}){
     writeJson(safe(temp,'engineering-evidence.json'),evidence)
     const publicEvidence=fs.readFileSync(safe(temp,'engineering-evidence.json'))
     files.push({path:'engineering-evidence.json',size:publicEvidence.length,sha256:hash(publicEvidence)})
-    fs.writeFileSync(safe(temp,'index.html'),summary(verification,release),{flag:'wx'})
+    fs.writeFileSync(safe(temp,'index.html'),renderPortfolio(release,portfolioTooling(root)),{flag:'wx'})
     const landing=fs.readFileSync(safe(temp,'index.html'))
     files.push({path:'index.html',size:landing.length,sha256:hash(landing)})
     files.sort((a,b)=>a.path.localeCompare(b.path))
