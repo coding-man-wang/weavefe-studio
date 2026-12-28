@@ -18,7 +18,7 @@ const bundled={mode:'bundled',version:'0.7.0'}
 test('门户仅使用当前验证制品身份，在线入口与本地指南分离',()=>{
   const r=fixture(),html=renderPortfolio(r,bundled)
   for(const value of [r.headSha,r.runId,r.artifactDigest,'18/18','本地 CI','v0.7.0','本地锁定 tarball'])assert(html.includes(value))
-  for(const href of ['./admin/','./workbench/','./engineering/','./cli/','./agent/','./release.json','./engineering-evidence.json','./cli-evidence.json','./benchmark/'])assert(html.includes('href="'+href+'"'))
+  for(const href of ['./admin/','./workbench/','./engineering/','./cli/','./agent/','./release.json','./engineering-evidence.json','./cli-evidence.json','./benchmark/','./cases/'])assert(html.includes('href="'+href+'"'))
   assert(html.includes('在线 · 浏览器模拟'))
   assert(html.includes('在线 · 真实命令回放'))
   assert(html.includes('本版本尚未归档完整原始证据'))

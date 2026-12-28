@@ -71,3 +71,7 @@ node scripts/preview-pages.mjs $RunId
 ## V0.9.2 · 真实 Benchmark 证据入口
 
 新增 `benchmark/` 和 `benchmark-evidence.json`，与现有门禁制品和发布清单一起生成。只从已归档的本地实验公开投影加载；不将 fixture、历史 HTML 或人工截图冒充原始证据。具体导入步骤见 [BENCHMARK_EVIDENCE.md](BENCHMARK_EVIDENCE.md)。
+
+## V0.9.3 · 技术案例与源码讲解
+
+新增 `cases/`、`casebook-evidence.json`。技术案例通过已核验的工程、CLI、质量和 Benchmark 投影展示结果，讲解源码固定到已公开的历史版本；当前发布身份、实验基线和历史 Pages 部署严格区分。详见 [技术案例与面试讲解手册](CASEBOOK.md)。

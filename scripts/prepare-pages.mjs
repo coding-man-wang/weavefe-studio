@@ -8,6 +8,8 @@ import { portfolioTooling, renderPortfolio } from './portfolio-page.mjs'
 import { captureCliEvidence, renderCliLab } from './cli-lab.mjs'
 import { loadBenchmark } from './benchmark-evidence.mjs'
 import { renderBenchmark } from './benchmark-page.mjs'
+import { buildCasebook } from './casebook-evidence.mjs'
+import { renderCasebook } from './casebook-page.mjs'
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const hash=buffer=>createHash('sha256').update(buffer).digest('hex')
@@ -97,7 +99,16 @@ export function preparePages({runId,expectedHead,expectedArtifactDigest}){
       const data=fs.readFileSync(safe(temp,p))
       files.push({path:p,size:data.length,sha256:hash(data)})
     }
-    fs.writeFileSync(safe(temp,'index.html'),renderPortfolio(release,portfolioTooling(root),benchmark.batches.length),{flag:'wx'})
+    const tooling=portfolioTooling(root)
+    const casebook=buildCasebook({release,engineering:evidence,cli:cliEvidence,benchmark,tooling})
+    writeJson(safe(temp,'casebook-evidence.json'),casebook)
+    fs.mkdirSync(safe(temp,'cases'))
+    fs.writeFileSync(safe(temp,'cases/index.html'),renderCasebook(casebook),{flag:'wx'})
+    for(const p of ['casebook-evidence.json','cases/index.html']){
+      const data=fs.readFileSync(safe(temp,p))
+      files.push({path:p,size:data.length,sha256:hash(data)})
+    }
+    fs.writeFileSync(safe(temp,'index.html'),renderPortfolio(release,tooling,benchmark.batches.length),{flag:'wx'})
     const landing=fs.readFileSync(safe(temp,'index.html'))
     files.push({path:'index.html',size:landing.length,sha256:hash(landing)})
     files.sort((a,b)=>a.path.localeCompare(b.path))

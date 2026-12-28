@@ -1,4 +1,6 @@
 import fs from 'node:fs'
+import { buildCasebook } from './casebook-evidence.mjs'
+import { portfolioTooling } from './portfolio-page.mjs'
 import path from 'node:path'
 import http from 'node:http'
 import { createHash } from 'node:crypto'
@@ -64,6 +66,33 @@ try{
   await benchmarkMobile.goto(base+'benchmark/',{waitUntil:'load'})
   assert(await benchmarkMobile.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'评测页移动端横向溢出')
   await benchmarkMobile.close()
+  await page.goto(base,{waitUntil:'load'})
+  await page.getByRole('link',{name:'技术案例与源码 →'}).click()
+  await page.getByRole('heading',{name:'技术案例与源码讲解',exact:true}).waitFor()
+  const casebookResponse=await page.request.get(base+'casebook-evidence.json')
+  assert.equal(casebookResponse.status(),200)
+  const casebook=await casebookResponse.json()
+  const engineering=JSON.parse(fs.readFileSync(path.join(dir,'engineering-evidence.json'),'utf8'))
+  const cliData=JSON.parse(fs.readFileSync(path.join(dir,'cli-evidence.json'),'utf8'))
+  assert.deepEqual(casebook,buildCasebook({release,engineering,cli:cliData,benchmark,tooling:portfolioTooling(root)}))
+  assert.equal(await page.locator('[data-story]').count(),6)
+  assert.equal(await page.locator('[data-fact="gate-tasks"]').textContent(),release.verification.passedTasks+'/'+release.verification.plannedTasks)
+  assert.equal(await page.locator('[data-pair]').count(),benchmark.batches.reduce((n,b)=>n+b.caseIds.length*b.repeat,0))
+  const refs=await page.locator('[data-source]').evaluateAll(nodes=>nodes.map(n=>[n.dataset.source,n.getAttribute('href')]))
+  assert.equal(refs.length,24)
+  for(const [id,href] of refs)assert.equal(href,casebook.sources[id].url)
+  await page.getByRole('navigation',{name:'技术案例目录'}).getByRole('link',{name:/Agent 前端 SDK/}).click()
+  assert.equal(new URL(page.url()).hash,'#agent')
+  await page.locator('#agent details').first().locator('summary').click()
+  assert(await page.locator('#agent details').first().evaluate(e=>e.open))
+  await page.locator('#agent details').last().locator('summary').click()
+  assert(await page.locator('#agent [data-source]').first().isVisible())
+  const casesMobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:1,hasTouch:true})
+  await casesMobile.goto(base+'cases/',{waitUntil:'load'})
+  await casesMobile.locator('#agent details').last().locator('summary').click()
+  assert(await casesMobile.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'技术案例移动端横向溢出')
+  await casesMobile.close()
+  if(process.env.WEAVEFE_CASEBOOK_SCREENSHOT){await page.goto(base+'cases/',{waitUntil:'load'});await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:process.env.WEAVEFE_CASEBOOK_SCREENSHOT,fullPage:true})}
   await page.goto(base,{waitUntil:'load'})
   if(process.env.WEAVEFE_PORTAL_SCREENSHOT){
     await page.goto(base,{waitUntil:'load'})
@@ -167,5 +196,5 @@ try{
   assert(requests.some(url=>url.includes('/engineering/assets/')&&url.endsWith('.js')))
   assert(requests.some(url=>url.endsWith('/engineering-evidence.json')))
   assert.equal((await page.request.get(base+'release.json')).status(),200)
-  console.log(JSON.stringify({status:'passed',prefix,headSha:release.headSha,runId:id,verifiedFiles:release.files.length,requests:requests.length,apps:['admin','workbench','engineering','agent'],evidenceTamperRejected:true,portfolio:{cards:6,mobileOverflow:false,cliReplayCommands:4,agentBrowserScenarios:3,agentReplay:true,agentNoNetworkApi:true,benchmarkEvidence:true,benchmarkBatches:benchmark.batches.length},browser:browser.version(),errors},null,2))
+  console.log(JSON.stringify({status:'passed',prefix,headSha:release.headSha,runId:id,verifiedFiles:release.files.length,requests:requests.length,apps:['admin','workbench','engineering','agent'],evidenceTamperRejected:true,portfolio:{cards:6,mobileOverflow:false,cliReplayCommands:4,agentBrowserScenarios:3,agentReplay:true,agentNoNetworkApi:true,benchmarkEvidence:true,benchmarkBatches:benchmark.batches.length,casebookStories:6,casebookSourceLinks:24,casebookEvidence:true},browser:browser.version(),errors},null,2))
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
